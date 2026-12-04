@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebXR Lab</title>
+<meta name="description" content="A small WebXR lab for Meta Quest 3: VR, mixed reality passthrough, hand tracking, controllers, haptics, hit-test, plane and mesh detection.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<main id="ui">
+  <header>
+    <p class="kicker">Mini project · WebXR · Meta Quest 3</p>
+    <h1>WebXR Lab</h1>
+    <p class="lead">One web page, no app install. Open it in the Quest Browser and try what the headset can do from a website: virtual reality, mixed reality with passthrough, controllers, your bare hands, haptics and the room around you.</p>
+  </header>
+
+  <section class="enter">
+    <button id="btnVR" class="big" disabled>Enter VR</button>
+    <button id="btnAR" class="big alt" disabled>Enter Mixed Reality</button>
+    <p id="hint" class="hint">Checking WebXR support…</p>
+  </section>
+
+  <section>
+    <h2>What this browser supports</h2>
+    <ul id="caps" class="caps"></ul>
+  </section>
+
+  <section>
+    <h2>Experiments</h2>
+    <ol class="exp">
+      <li><b>Immersive VR.</b> A small lab room with a table and objects you can pick up, throw and stack. Objects fall with gravity and bounce on the floor and the table.</li>
+      <li><b>Mixed reality (passthrough).</b> You see your real room. A ring shows where your pointer hits a real surface (hit-test); press the trigger or pinch to place an object there.</li>
+      <li><b>Controllers.</b> Point with the ray, hold the trigger to grab from far, release to throw. You feel a short vibration on hover and grab (haptics).</li>
+      <li><b>Hand tracking.</b> Put the controllers down. Your hands are tracked; pinch to grab objects near your fingers or along the ray, and poke the panel buttons with your index finger.</li>
+      <li><b>Room understanding.</b> In mixed reality the planes (floor, walls, table) and the room mesh from your Quest room setup are drawn as outlines, and thrown objects land on the real floor.</li>
+      <li><b>Live info panel.</b> Inside the headset a panel shows frame rate, session mode, the enabled features and what is tracking right now (controllers or hands).</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How to open it on the Quest 3</h2>
+    <ol class="how">
+      <li>Put on the headset and open the <b>Browser</b> app.</li>
+      <li>Go to this page's address.</li>
+      <li>Press <b>Enter VR</b> or <b>Enter Mixed Reality</b> and allow the permissions it asks for (hand tracking, spatial data).</li>
+      <li>To leave, press the Meta button on the right controller (or do the Meta pinch gesture with your palm up).</li>
+    </ol>
+    <p class="note">On a computer the page shows a 3D preview: drag to look around, click an object to throw it up.</p>
+  </section>
+
+  <footer>Made by wysss · all rights reserved</footer>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

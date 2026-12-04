@@ -1,0 +1,44 @@
+:root {
+  --bg: #0b0d12;
+  --panel: rgba(14, 17, 24, 0.82);
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #e9edf5;
+  --muted: #98a2b3;
+  --accent: #6ea8ff;
+  --ok: #5fd39a;
+  --no: #ff7a7a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+#ui {
+  position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 40px 16px 32px;
+}
+#ui > * {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 14px; backdrop-filter: blur(10px);
+}
+.kicker { margin: 0 0 4px; color: var(--accent); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+h1 { margin: 0 0 8px; font-size: clamp(32px, 7vw, 46px); line-height: 1.05; }
+h2 { margin: 0 0 10px; font-size: 19px; }
+.lead { margin: 0; color: var(--muted); }
+.enter { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.big {
+  flex: 1 1 200px; font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1; padding: 16px 18px; border-radius: 10px; border: 0; cursor: pointer;
+  background: var(--accent); color: #08111f;
+}
+.big.alt { background: #e9edf5; }
+.big:disabled { opacity: .35; cursor: not-allowed; }
+.hint { flex-basis: 100%; margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.caps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; }
+.caps li { display: flex; gap: 8px; align-items: baseline; font-size: 15px; }
+.caps .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--muted); transform: translateY(-1px); }
+.caps .yes .dot { background: var(--ok); }
+.caps .no .dot { background: var(--no); }
+.caps .maybe .dot { background: #f2c14e; }
+.exp, .how { margin: 0; padding-left: 20px; }
+.exp li, .how li { margin-bottom: 6px; }
+.note { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+footer { text-align: center; color: var(--muted); font-size: 13px; }
+@media (max-width: 480px) { #ui { padding-top: 16px; } }
